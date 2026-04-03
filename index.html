@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rond Rouge - Canvas Fullscreen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            overflow: hidden;
+            background: #000; /* Fallback */
+        }
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            draw();
+        }
+
+        function draw() {
+            const rect = canvas.getBoundingClientRect();
+            const w = canvas.width;
+            const h = canvas.height;
+
+            // Fond noir
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, w, h);
+
+            // Cercle rouge centré, rayon responsive
+            const radius = Math.min(w, h) / 10;
+            ctx.fillStyle = '#FF0000';
+            ctx.beginPath();
+            ctx.arc(w / 2, h / 2, radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Événements
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', resizeCanvas);
+        resizeCanvas(); // Appel initial
+    </script>
+</body>
+</html>
